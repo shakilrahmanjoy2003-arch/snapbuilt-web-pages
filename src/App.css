@@ -5,7 +5,7 @@
   --white: #ffffff;
   --grey: #f5f5f5;
   --text: #222222;
-  --muted: #777777;
+  --grey-text: #777777;
 }
 
 body { margin: 0; font-family: "Nunito", system-ui, sans-serif; background: var(--grey); color: var(--text); }
@@ -15,7 +15,7 @@ a { color: inherit; text-decoration: none; }
 
 .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--white); padding-bottom: 80px; }
 .page { padding: 16px; }
-.muted { color: var(--muted); margin: 2px 0; font-size: 14px; }
+.muted { color: var(--grey-text); margin: 2px 0; font-size: 14px; }
 .small { font-size: 12px; }
 .price { font-weight: 800; color: var(--red); }
 
@@ -72,7 +72,7 @@ a { color: inherit; text-decoration: none; }
 .empty { padding-top: 60px; }
 .big-emoji { font-size: 60px; }
 
-.step { display: flex; align-items: center; gap: 10px; padding: 8px 0; color: var(--muted); }
+.step { display: flex; align-items: center; gap: 10px; padding: 8px 0; color: var(--grey-text); }
 .step.done { color: var(--text); font-weight: 700; }
 .dot { width: 28px; height: 28px; border-radius: 50%; background: var(--grey); display: flex; align-items: center; justify-content: center; font-size: 13px; }
 .step.done .dot { background: var(--red); color: var(--white); }
@@ -81,7 +81,7 @@ a { color: inherit; text-decoration: none; }
 .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--white); padding: 12px 20px; border-radius: 999px; font-weight: 700; }
 
 .navbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; display: flex; background: var(--white); border-top: 1px solid #eee; }
-.nav-link { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 10px 0 14px; font-size: 13px; font-weight: 700; color: var(--muted); position: relative; }
+.nav-link { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 10px 0 14px; font-size: 13px; font-weight: 700; color: var(--grey-text); position: relative; }
 .nav-link.active { color: var(--red); }
 .nav-icon { font-size: 22px; }
 .badge { position: absolute; top: 4px; left: 55%; background: var(--red); color: var(--white); border-radius: 999px; font-size: 11px; padding: 1px 6px; }
