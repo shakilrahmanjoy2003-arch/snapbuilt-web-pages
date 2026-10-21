@@ -1,0 +1,50 @@
+// Shopping cart screen.
+import { Link } from "@tanstack/react-router";
+import { useCart, money } from "../CartContext";
+
+export default function Cart() {
+  const { cart, updateQuantity, removeFromCart, calculateCartTotal } = useCart();
+
+  if (cart.length === 0) {
+    return (
+      <div className="page empty">
+        <div className="big-emoji">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p className="muted">Hungry? Pick something tasty from the menu.</p>
+        <Link to="/" className="btn">Browse Menu</Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="page">
+      <h2>Your Cart</h2>
+      {cart.map((item) => (
+        <div key={item.key} className="card cart-item">
+          <div className="cart-top">
+            <h3>{item.name}</h3>
+            <button className="link-btn" onClick={() => removeFromCart(item.key)}>Remove</button>
+          </div>
+          {item.size && <p className="muted">{item.size} · {item.crust}</p>}
+          {item.toppings?.length > 0 && <p className="muted">+ {item.toppings.join(", ")}</p>}
+          {item.removed?.length > 0 && <p className="muted">No {item.removed.join(", ")}</p>}
+          <div className="cart-bottom">
+            <div className="qty">
+              <button onClick={() => updateQuantity(item.key, item.quantity - 1)}>−</button>
+              <span>{item.quantity}</span>
+              <button onClick={() => updateQuantity(item.key, item.quantity + 1)}>+</button>
+            </div>
+            <div className="right">
+              <div className="muted small">{money(item.price)} each</div>
+              <div className="price">{money(item.price * item.quantity)}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+      <div className="card summary-row total">
+        <span>Subtotal</span><span>{money(calculateCartTotal())}</span>
+      </div>
+      <Link to="/checkout" className="btn btn-full">Proceed to Checkout</Link>
+    </div>
+  );
+}
