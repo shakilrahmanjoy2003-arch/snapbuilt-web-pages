@@ -14,16 +14,121 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      order_progress: {
+        Row: {
+          estimated_at: string
+          history: Json
+          id: string
+          order_type: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          estimated_at: string
+          history?: Json
+          id: string
+          order_type: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          estimated_at?: string
+          history?: Json
+          id?: string
+          order_type?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_progress_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "pizza_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pizza_orders: {
+        Row: {
+          created_at: string
+          details: Json
+          id: string
+          order_number: string
+          receipt_token_hash: string
+        }
+        Insert: {
+          created_at?: string
+          details: Json
+          id?: string
+          order_number: string
+          receipt_token_hash: string
+        }
+        Update: {
+          created_at?: string
+          details?: Json
+          id?: string
+          order_number?: string
+          receipt_token_hash?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string
+          display_name: string
+          id: string
+        }
+        Insert: {
+          avatar_url?: string
+          display_name?: string
+          id: string
+        }
+        Update: {
+          avatar_url?: string
+          display_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_staff: { Args: never; Returns: boolean }
+      update_order_status: {
+        Args: { expected_status: string; new_status: string; order_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "staff"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +255,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "staff"],
+    },
   },
 } as const
