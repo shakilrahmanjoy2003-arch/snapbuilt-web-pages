@@ -25,7 +25,7 @@ export default function Cart() {
             <h3>{item.name}</h3>
             <button className="link-btn" onClick={() => removeFromCart(item.key)}>Remove</button>
           </div>
-          {item.size && <p className="muted">{item.size} · {item.crust}</p>}
+          {item.size && <p className="muted">{item.size}{item.crust ? ' · ' + item.crust : ''}</p>}
           {item.toppings?.length > 0 && <p className="muted">+ {item.toppings.join(", ")}</p>}
           {item.removed?.length > 0 && <p className="muted">No {item.removed.join(", ")}</p>}
           <div className="cart-bottom">
