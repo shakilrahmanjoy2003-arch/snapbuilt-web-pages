@@ -1,0 +1,6 @@
+import { getStatusSteps } from '../lib/order-rules';
+export default function Tracking({ progress, connected }) {
+  const steps = getStatusSteps(progress.order_type);
+  const current = steps.indexOf(progress.status);
+  return <section className="tracking-section"><div className="summary-row"><h3>Order Status</h3><span className="muted small">{connected ? 'Live' : 'Reconnecting…'}</span></div><p className="price">{progress.status}</p><progress className="order-progress" value={current} max={5} aria-label="Order progress" />{steps.map((status, i) => { const update = progress.history?.find(h => h.status === status); return <div key={status} className={i <= current ? 'step done' : 'step'}><span className="dot">{i <= current ? '✓' : i + 1}</span><div>{status}{update && <div className="muted small">{new Date(update.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>}</div></div>; })}{current < 5 && <p className="muted">Estimated {progress.order_type === 'Delivery' ? 'delivery' : 'ready for pickup'}: {new Date(progress.estimated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} (estimate)</p>}</section>;
+}

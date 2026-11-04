@@ -8,7 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
 
 import appCss from "../styles.css?url";
 import { CartProvider } from "../CartContext.jsx";
@@ -118,6 +120,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      setSignedIn(Boolean(session));
+      if (event === 'PASSWORD_RECOVERY') { sessionStorage.setItem('pizza-recovery', 'yes'); router.navigate({ to: '/reset-password' }); }
+      if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return;
+      router.invalidate();
+      if (event !== 'SIGNED_OUT') queryClient.invalidateQueries();
+    });
+    return () => subscription.unsubscribe();
+  }, [queryClient, router]);
+  async function signOut() {
+    await queryClient.cancelQueries(); queryClient.clear(); await supabase.auth.signOut(); router.navigate({ to: '/auth', replace: true });
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -125,6 +142,7 @@ function RootComponent() {
       <CartProvider>
         <div className="app">
           <Outlet />
+          <div className="staff-link">{signedIn ? <><Link to="/staff">Staff Orders</Link><Button variant="link" onClick={signOut}>Sign Out</Button></> : <Link to="/auth">Staff Sign In</Link>}</div>
           <Navbar />
         </div>
       </CartProvider>
