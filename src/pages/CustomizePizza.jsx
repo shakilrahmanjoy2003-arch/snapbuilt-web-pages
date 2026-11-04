@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MENU, SIZES, CRUSTS, EXTRA_TOPPINGS } from "../data/menu";
 import { useCart, money } from "../CartContext";
+import { Button } from '../components/ui/button';
 
 // Price = base price + size extra + each selected topping.
 export function calculatePizzaPrice(basePrice, sizeName, toppingNames) {
@@ -38,7 +39,7 @@ export default function CustomizePizza({ id }) {
     addToCart({
       // The key makes identical customizations stack together in the cart.
       key: [pizza.id, size, crust, toppings.join(","), removed.join(",")].join("|"),
-      name: pizza.name, size, crust, toppings, removed, price,
+      productId: pizza.id, name: pizza.name, size, crust, toppings, removed, price,
     });
     navigate({ to: "/cart" });
   }
@@ -90,7 +91,7 @@ export default function CustomizePizza({ id }) {
         ))}
       </div>
 
-      <button className="btn btn-full" onClick={handleAdd}>Add to Cart – {money(price)}</button>
+      <Button className="btn btn-full" onClick={handleAdd}>Add to Cart – {money(price)}</Button>
     </div>
   );
 }

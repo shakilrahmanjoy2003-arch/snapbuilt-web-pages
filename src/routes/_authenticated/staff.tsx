@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import StaffDashboard from '@/components/StaffDashboard';
+export const Route = createFileRoute('/_authenticated/staff')({ head: () => ({ meta: [{ title: 'Restaurant Orders – Pizza Direct Staff' }, { name: 'description', content: 'Manage restaurant orders and print receipts.' }, { property: 'og:title', content: 'Restaurant Orders – Pizza Direct Staff' }, { property: 'og:description', content: 'Secure order management.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }), component: StaffDashboard });

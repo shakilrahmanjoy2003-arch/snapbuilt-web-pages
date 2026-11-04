@@ -3,18 +3,23 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { MENU, CATEGORIES } from "../data/menu";
 import { useCart, money } from "../CartContext";
+import MenuProduct from '../components/MenuProduct';
+import { Button } from '../components/ui/button';
+import { filterDrinks } from '../lib/order-rules';
 
 export default function Home() {
   const [category, setCategory] = useState("Pizzas");
   const [message, setMessage] = useState("");
+  const [search, setSearch] = useState('');
+  const [brand, setBrand] = useState('All');
   const { addToCart } = useCart();
 
-  const products = MENU.filter((p) => p.category === category);
+  const categoryProducts = category === 'Drinks' ? filterDrinks(MENU, brand) : MENU.filter(p => p.category === category);
+  const products = (search.trim() ? MENU.filter(p => category !== 'Drinks' || brand === 'All' || p.category !== 'Drinks' || p.brand === brand) : categoryProducts).filter(p => p.name.toLowerCase().includes(search.trim().toLowerCase()));
 
   // Non-pizza items go straight into the cart.
-  function addSimpleItem(p) {
-    addToCart({ key: p.id, name: p.name, price: p.price });
-    setMessage(p.name + " added to cart!");
+  function showAdded(name) {
+    setMessage(name + " added to cart!");
     setTimeout(() => setMessage(""), 1500);
   }
 
@@ -24,37 +29,20 @@ export default function Home() {
         <h1>🍕 Pizza Direct</h1>
         <p>Fresh Pizza, Direct to Your Door!</p>
       </header>
+      <input className="input" type="search" aria-label="Search menu" placeholder="Search menu…" value={search} onChange={e => setSearch(e.target.value)} />
 
       <div className="tabs">
         {CATEGORIES.map((c) => (
-          <button key={c} className={c === category ? "tab active" : "tab"} onClick={() => setCategory(c)}>
+          <Button key={c} className={c === category ? "tab active" : "tab"} onClick={() => { setCategory(c); setSearch(''); }}>
             {c}
-          </button>
+          </Button>
         ))}
       </div>
+      {category === 'Drinks' && <div className="tabs brand-tabs">{['All', 'Coca-Cola', 'Pepsi', 'Other'].map(b => <Button key={b} className={brand === b ? 'tab active' : 'tab'} onClick={() => setBrand(b)}>{b}</Button>)}</div>}
 
       <div className="product-list">
-        {products.map((p) => (
-          <div key={p.id} className="card product">
-            {p.image ? (
-              <img src={p.image} alt={p.name} className="product-img" loading="lazy" width={96} height={96} />
-            ) : (
-              <div className="product-emoji">{p.emoji}</div>
-            )}
-            <div className="product-info">
-              <h3>{p.name}</h3>
-              <p className="muted">{p.description}</p>
-              <div className="product-bottom">
-                <span className="price">{p.category === "Pizzas" ? "From " : ""}{money(p.price)}</span>
-                {p.category === "Pizzas" ? (
-                  <Link to="/customize/$id" params={{ id: p.id }} className="btn btn-small">Customize</Link>
-                ) : (
-                  <button className="btn btn-small" onClick={() => addSimpleItem(p)}>Add</button>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
+        {products.map(p => <MenuProduct key={p.id} product={p} onAdded={showAdded} />)}
+        {!products.length && <p className="muted">No matching menu items.</p>}
       </div>
 
       {message && <div className="toast">{message}</div>}

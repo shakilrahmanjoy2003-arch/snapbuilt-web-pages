@@ -1,5 +1,9 @@
 // Checkout: order type, customer info, payment and summary.
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useServerFn } from '@tanstack/react-start';
+import { createOrder } from '../lib/orders.functions';
+import { calculateOrderTotal } from '../lib/order-rules';
+import { Button } from '../components/ui/button';
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCart, money } from "../CartContext";
 import { TAX_RATE, DELIVERY_FEE } from "../data/menu";
@@ -12,6 +16,9 @@ export default function Checkout() {
   const [payment, setPayment] = useState("Pay at Pickup / Delivery");
   const [form, setForm] = useState({ name: "", phone: "", street: "", city: "", postal: "" });
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const request = useRef(null);
+  const saveOrder = useServerFn(createOrder);
 
   if (cart.length === 0) {
     return (
@@ -22,10 +29,7 @@ export default function Checkout() {
     );
   }
 
-  const subtotal = calculateCartTotal();
-  const deliveryFee = orderType === "Delivery" ? DELIVERY_FEE : 0;
-  const tax = (subtotal + deliveryFee) * TAX_RATE;
-  const total = subtotal + deliveryFee + tax;
+  const { subtotal, deliveryFee, tax, total } = calculateOrderTotal(cart, orderType);
 
   // Update one form field by its name.
   function handleChange(e) {
@@ -33,14 +37,22 @@ export default function Checkout() {
   }
 
   // Basic validation, then save the order and go to confirmation.
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim()) return setError("Please enter your name and phone number.");
     if (orderType === "Delivery" && (!form.street.trim() || !form.city.trim() || !form.postal.trim()))
       return setError("Please fill in your full delivery address.");
     setError("");
-    const order = placeOrder({ ...form, orderType, payment });
-    navigate({ to: "/confirmation/$orderId", params: { orderId: order.id } });
+    if (busy) return;
+    setBusy(true);
+    if (!request.current) request.current = { requestId: crypto.randomUUID(), receiptToken: crypto.randomUUID() };
+    try {
+      const order = await saveOrder({ data: { ...form, orderType, payment, items: cart, ...request.current } });
+      placeOrder(order);
+      navigate({ to: "/confirmation/$orderId", params: { orderId: order.id } });
+    } catch (err) {
+      setError(err.message || 'Could not save your order. Please try again.');
+    } finally { setBusy(false); }
   }
 
   return (
@@ -51,9 +63,9 @@ export default function Checkout() {
         <h3>Order Type</h3>
         <div className="toggle">
           {["Pickup", "Delivery"].map((t) => (
-            <button type="button" key={t} className={orderType === t ? "tab active" : "tab"} onClick={() => setOrderType(t)}>
+            <Button type="button" key={t} className={orderType === t ? "tab active" : "tab"} onClick={() => setOrderType(t)}>
               {t === "Pickup" ? "🏪 Pickup" : "🛵 Delivery"}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -93,7 +105,7 @@ export default function Checkout() {
       </div>
 
       {error && <p className="error">{error}</p>}
-      <button type="submit" className="btn btn-full">Place Order</button>
+      <Button type="submit" className="btn btn-full" disabled={busy}>{busy ? 'Saving Order…' : 'Place Order'}</Button>
     </form>
   );
 }
