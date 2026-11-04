@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep page modules directly in TanStack routes and reusable UI in components; no src/pages directory, so every page is discoverable.
+- Orders are persisted atomically through validated server functions; browser cart/history only keep device access to guest receipts.
+- Keep customer details in staff-only pizza_orders and expose only non-contact order_progress through Realtime; guest receipts require a hashed random capability token.
+- Staff permissions are stored in user_roles and enforced in server functions/RPCs; profile fields never grant access.
+- Share pricing and stage rules through order-rules.js and receipt lines through receipt.js so checkout, server, staff and printed totals agree.
