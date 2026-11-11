@@ -22,10 +22,10 @@ import { calculateOrderTotal } from '../lib/order-rules';
 import { Button } from '../components/ui/button';
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCart, money } from "../CartContext";
-import { TAX_RATE, DELIVERY_FEE } from "../data/menu";
+import { TAX_RATE } from "../data/menu";
 
 function Checkout() {
-  const { cart, calculateCartTotal, placeOrder } = useCart();
+  const { cart, placeOrder } = useCart();
   const navigate = useNavigate();
 
   const [orderType, setOrderType] = useState("Pickup");

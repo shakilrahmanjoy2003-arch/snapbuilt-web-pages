@@ -37,10 +37,10 @@ function Orders() {
       {orders.map((o) => (
         <Link key={o.id} to="/confirmation/$orderId" params={{ orderId: o.id }} className="card order-card">
           <div className="cart-top">
-            <h3>#{o.id}</h3>
+            <h3>#{o.orderNumber || o.id}</h3>
             <span className="status">{o.status}</span>
           </div>
-          <p className="muted small">{o.date} · {o.orderType}</p>
+          <p className="muted small">{new Date(o.date).toLocaleString()} · {o.orderType}</p>
           <div className="price">{money(o.total)}</div>
         </Link>
       ))}
