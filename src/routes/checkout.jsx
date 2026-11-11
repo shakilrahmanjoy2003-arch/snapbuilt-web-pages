@@ -1,3 +1,19 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/checkout")({
+  head: () => ({
+    meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Checkout – Pizza Mont Royal" },
+      { name: "description", content: "Choose pickup or delivery and place your order." },
+      { property: "og:title", content: "Checkout – Pizza Mont Royal" },
+      { property: "og:description", content: "Place your pizza order." },
+    ],
+  }),
+  component: Checkout,
+});
+
 // Checkout: order type, customer info, payment and summary.
 import { useRef, useState } from "react";
 import { useServerFn } from '@tanstack/react-start';
@@ -6,10 +22,10 @@ import { calculateOrderTotal } from '../lib/order-rules';
 import { Button } from '../components/ui/button';
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCart, money } from "../CartContext";
-import { TAX_RATE, DELIVERY_FEE } from "../data/menu";
+import { TAX_RATE } from "../data/menu";
 
-export default function Checkout() {
-  const { cart, calculateCartTotal, placeOrder } = useCart();
+function Checkout() {
+  const { cart, placeOrder } = useCart();
   const navigate = useNavigate();
 
   const [orderType, setOrderType] = useState("Pickup");

@@ -1,3 +1,24 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/confirmation/$orderId")({
+  head: () => ({
+    meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Order Confirmed – Pizza Mont Royal" },
+      { name: "description", content: "Your Pizza Mont Royal order status." },
+      { property: "og:title", content: "Order Confirmed – Pizza Mont Royal" },
+      { property: "og:description", content: "Track your live order status." },
+    ],
+  }),
+  component: ConfirmationRoute,
+});
+
+function ConfirmationRoute() {
+  const { orderId } = Route.useParams();
+  return <OrderConfirmation orderId={orderId} />;
+}
+
 // Confirmation screen with demo status tracker.
 import { Link } from "@tanstack/react-router";
 import { useCart, money, getStatusSteps } from "../CartContext";
@@ -8,7 +29,7 @@ import { useOrderProgress } from '../hooks/use-order-progress';
 import Tracking from '../components/Tracking';
 import Receipt from '../components/Receipt';
 
-export default function OrderConfirmation({ orderId }) {
+function OrderConfirmation({ orderId }) {
   const { orders, loaded } = useCart();
   const saved = orders.find((o) => o.id === orderId);
   const [receipt, setReceipt] = useState(null);

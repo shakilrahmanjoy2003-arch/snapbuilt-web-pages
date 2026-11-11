@@ -1,3 +1,24 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/customize/$id")({
+  head: () => ({
+    meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Customize Your Pizza – Pizza Mont Royal" },
+      { name: "description", content: "Pick size, crust and toppings for your pizza." },
+      { property: "og:title", content: "Customize Your Pizza – Pizza Mont Royal" },
+      { property: "og:description", content: "Pick size, crust and toppings." },
+    ],
+  }),
+  component: CustomizeRoute,
+});
+
+function CustomizeRoute() {
+  const { id } = Route.useParams();
+  return <CustomizePizza id={id} />;
+}
+
 // Pizza customization: size, crust, extra toppings, remove ingredients.
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -21,7 +42,7 @@ function toggle(list, value) {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 }
 
-export default function CustomizePizza({ id }) {
+function CustomizePizza({ id }) {
   const pizza = MENU.find((p) => p.id === id);
   const navigate = useNavigate();
   const { addToCart } = useCart();

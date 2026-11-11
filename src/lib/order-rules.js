@@ -38,7 +38,7 @@ export function priceOrderItems(items) {
       if (!choice) throw new Error('Invalid drink size');
       price = choice.price;
     }
-    return { productId: product.id, key: item.key, name: product.name, size, crust: product.category === 'Pizzas' ? item.crust : '', toppings: product.category === 'Pizzas' ? toppings : [], removed: product.category === 'Pizzas' ? removed : [], price, quantity: item.quantity };
+    return { productId: product.id, key: item.key, name: product.name, size, crust: product.category === 'Pizzas' ? item.crust : '', toppings: product.category === 'Pizzas' ? toppings : [], removed: product.category === 'Pizzas' ? removed : [], price: Math.round(price * 100) / 100, quantity: item.quantity };
   });
 }
 

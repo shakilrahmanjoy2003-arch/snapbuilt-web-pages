@@ -1,3 +1,19 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Pizza Mont Royal – Fresh Pizza, Direct to Your Door" },
+      { name: "description", content: "Order pizza, sides, drinks and desserts for pickup or delivery." },
+      { property: "og:title", content: "Pizza Mont Royal" },
+      { property: "og:description", content: "Fresh Pizza, Direct to Your Door!" },
+    ],
+  }),
+  component: Home,
+});
+
 // Home / menu screen with category tabs and product cards.
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -7,7 +23,7 @@ import MenuProduct from '../components/MenuProduct';
 import { Button } from '../components/ui/button';
 import { filterDrinks } from '../lib/order-rules';
 
-export default function Home() {
+function Home() {
   const [category, setCategory] = useState("Pizzas");
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState('');
@@ -26,7 +42,7 @@ export default function Home() {
   return (
     <div className="page">
       <header className="home-header">
-        <h1>🍕 Pizza Direct</h1>
+        <h1>🍕 Pizza Mont Royal</h1>
         <p>Fresh Pizza, Direct to Your Door!</p>
       </header>
       <input className="input" type="search" aria-label="Search menu" placeholder="Search menu…" value={search} onChange={e => setSearch(e.target.value)} />

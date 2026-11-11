@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
-export const Route = createFileRoute('/reset-password')({ head: () => ({ meta: [{ title: 'Reset Staff Password – Pizza Direct' }, { name: 'description', content: 'Set a new staff password.' }, { property: 'og:title', content: 'Reset Staff Password – Pizza Direct' }, { property: 'og:description', content: 'Set a new staff password.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }), component: ResetPassword });
+export const Route = createFileRoute('/reset-password')({ head: () => ({ meta: [{ title: 'Reset Staff Password – Pizza Mont Royal' }, { name: 'description', content: 'Set a new staff password.' }, { property: 'og:title', content: 'Reset Staff Password – Pizza Mont Royal' }, { property: 'og:description', content: 'Set a new staff password.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }), component: ResetPassword });
 function ResetPassword() {
   const [password, setPassword] = useState(''); const [message, setMessage] = useState(''); const [busy, setBusy] = useState(false); const [recovery, setRecovery] = useState(false);
   useEffect(() => { setRecovery(window.location.hash.includes('type=recovery') || sessionStorage.getItem('pizza-recovery') === 'yes'); }, []);

@@ -1,4 +1,4 @@
-// Sample menu data for Pizza Direct (no database needed).
+// Sample menu data for Pizza Mont Royal (no database needed).
 import pepperoni from "../assets/pepperoni.jpg";
 import cheese from "../assets/cheese.jpg";
 import veggie from "../assets/veggie.jpg";
