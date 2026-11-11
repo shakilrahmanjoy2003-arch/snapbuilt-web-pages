@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      menu_items: {
+        Row: {
+          available: boolean
+          brand: string | null
+          category: string
+          deleted: boolean
+          description: string
+          emoji: string | null
+          id: string
+          image_asset: string | null
+          image_path: string | null
+          ingredients: Json
+          name: string
+          price: number
+          sizes: Json | null
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          available?: boolean
+          brand?: string | null
+          category: string
+          deleted?: boolean
+          description?: string
+          emoji?: string | null
+          id: string
+          image_asset?: string | null
+          image_path?: string | null
+          ingredients?: Json
+          name: string
+          price: number
+          sizes?: Json | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          available?: boolean
+          brand?: string | null
+          category?: string
+          deleted?: boolean
+          description?: string
+          emoji?: string | null
+          id?: string
+          image_asset?: string | null
+          image_path?: string | null
+          ingredients?: Json
+          name?: string
+          price?: number
+          sizes?: Json | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       order_progress: {
         Row: {
           estimated_at: string

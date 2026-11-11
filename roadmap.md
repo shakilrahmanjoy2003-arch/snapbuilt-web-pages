@@ -1,4 +1,4 @@
-# Pizza Direct updates
+# Pizza Mont Royal updates
 - [ ] Rename the app Pizza Mont Royal everywhere while preserving its current design.
 - [ ] Add secure employee menu add/edit/delete, image uploads, availability, persisted in Cloud with live customer updates.
 - [x] Enable Cloud, staff profiles and secure staff access screens.

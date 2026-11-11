@@ -5,9 +5,9 @@ export const Route = createFileRoute("/confirmation/$orderId")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Order Confirmed – Pizza Direct" },
-      { name: "description", content: "Your Pizza Direct order status." },
-      { property: "og:title", content: "Order Confirmed – Pizza Direct" },
+      { title: "Order Confirmed – Pizza Mont Royal" },
+      { name: "description", content: "Your Pizza Mont Royal order status." },
+      { property: "og:title", content: "Order Confirmed – Pizza Mont Royal" },
       { property: "og:description", content: "Track your live order status." },
     ],
   }),

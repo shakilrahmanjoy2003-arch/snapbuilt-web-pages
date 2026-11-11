@@ -1,0 +1,16 @@
+CREATE TABLE public.menu_items (id text PRIMARY KEY, name text NOT NULL, description text NOT NULL DEFAULT '', category text NOT NULL CHECK(category IN ('Pizzas','Sides','Drinks','Desserts','Combos')), price numeric(10,2) NOT NULL CHECK(price >= 0), image_path text, image_asset text, emoji text, brand text, sizes jsonb, ingredients jsonb NOT NULL DEFAULT '[]', available boolean NOT NULL DEFAULT true, deleted boolean NOT NULL DEFAULT false, sort_order integer NOT NULL DEFAULT 0, updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.menu_items TO anon;
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.menu_items TO authenticated;
+GRANT ALL ON public.menu_items TO service_role;
+ALTER TABLE public.menu_items ENABLE ROW LEVEL SECURITY;
+CREATE POLICY customer_menu ON public.menu_items FOR SELECT TO anon,authenticated USING (NOT deleted);
+CREATE POLICY staff_menu_read ON public.menu_items FOR SELECT TO authenticated USING (public.is_staff());
+CREATE POLICY staff_menu_add ON public.menu_items FOR INSERT TO authenticated WITH CHECK (public.is_staff());
+CREATE POLICY staff_menu_edit ON public.menu_items FOR UPDATE TO authenticated USING (public.is_staff()) WITH CHECK (public.is_staff());
+CREATE POLICY staff_menu_delete ON public.menu_items FOR DELETE TO authenticated USING (public.is_staff());
+ALTER PUBLICATION supabase_realtime ADD TABLE public.menu_items;
+CREATE POLICY menu_photo_read ON storage.objects FOR SELECT TO anon,authenticated USING (bucket_id = 'menu-images' AND EXISTS(SELECT 1 FROM public.menu_items m WHERE m.image_path = name AND NOT m.deleted));
+CREATE POLICY employee_photo_read ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'menu-images' AND public.is_staff());
+CREATE POLICY employee_photo_upload ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id = 'menu-images' AND public.is_staff());
+CREATE POLICY employee_photo_replace ON storage.objects FOR UPDATE TO authenticated USING(bucket_id = 'menu-images' AND public.is_staff()) WITH CHECK(bucket_id = 'menu-images' AND public.is_staff());
+CREATE POLICY employee_photo_delete ON storage.objects FOR DELETE TO authenticated USING(bucket_id = 'menu-images' AND public.is_staff());

@@ -5,9 +5,9 @@ export const Route = createFileRoute("/customize/$id")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Customize Your Pizza – Pizza Direct" },
+      { title: "Customize Your Pizza – Pizza Mont Royal" },
       { name: "description", content: "Pick size, crust and toppings for your pizza." },
-      { property: "og:title", content: "Customize Your Pizza – Pizza Direct" },
+      { property: "og:title", content: "Customize Your Pizza – Pizza Mont Royal" },
       { property: "og:description", content: "Pick size, crust and toppings." },
     ],
   }),

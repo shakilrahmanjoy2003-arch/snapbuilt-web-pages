@@ -1,7 +1,7 @@
 import { money } from '../CartContext';
 
 export function getReceiptLines(order) {
-  const lines = ['Pizza Direct', `Order ${order.orderNumber || order.id}`, new Date(order.date).toLocaleString(), order.name, order.phone, order.orderType];
+  const lines = ['Pizza Mont Royal', `Order ${order.orderNumber || order.id}`, new Date(order.date).toLocaleString(), order.name, order.phone, order.orderType];
   if (order.orderType === 'Delivery') lines.push(order.street, `${order.city} ${order.postal}`);
   lines.push('');
   order.items.forEach(item => {
@@ -32,5 +32,5 @@ export async function downloadReceipt(order, thermal) {
       doc.text(text, margin, y); y += 5;
     }
   }
-  doc.save(`Pizza-Direct-${order.orderNumber || order.id}.pdf`);
+  doc.save(`Pizza-Mont-Royal-${order.orderNumber || order.id}.pdf`);
 }
