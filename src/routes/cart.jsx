@@ -1,8 +1,24 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/cart")({
+  head: () => ({
+    meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Your Cart – Pizza Direct" },
+      { name: "description", content: "Review the items in your Pizza Direct cart." },
+      { property: "og:title", content: "Your Cart – Pizza Direct" },
+      { property: "og:description", content: "Review your order." },
+    ],
+  }),
+  component: Cart,
+});
+
 // Shopping cart screen.
 import { Link } from "@tanstack/react-router";
 import { useCart, money } from "../CartContext";
 
-export default function Cart() {
+function Cart() {
   const { cart, updateQuantity, removeFromCart, calculateCartTotal } = useCart();
 
   if (cart.length === 0) {

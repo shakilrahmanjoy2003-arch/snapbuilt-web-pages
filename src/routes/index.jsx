@@ -1,3 +1,19 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Pizza Direct – Fresh Pizza, Direct to Your Door" },
+      { name: "description", content: "Order pizza, sides, drinks and desserts for pickup or delivery." },
+      { property: "og:title", content: "Pizza Direct" },
+      { property: "og:description", content: "Fresh Pizza, Direct to Your Door!" },
+    ],
+  }),
+  component: Home,
+});
+
 // Home / menu screen with category tabs and product cards.
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -7,7 +23,7 @@ import MenuProduct from '../components/MenuProduct';
 import { Button } from '../components/ui/button';
 import { filterDrinks } from '../lib/order-rules';
 
-export default function Home() {
+function Home() {
   const [category, setCategory] = useState("Pizzas");
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState('');
