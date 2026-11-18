@@ -15,6 +15,7 @@ export function calculateOrderTotal(items, orderType) {
 }
 
 // Rebuild items from the menu instead of trusting prices sent by a browser.
+/** @param {any[]} items @param {any[]} menu */
 export function priceOrderItems(items, menu = MENU) {
   return items.map(item => {
     const product = menu.find(p => p.id === item.productId);

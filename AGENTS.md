@@ -14,3 +14,5 @@
 - Keep customer details in staff-only pizza_orders and expose only non-contact order_progress through Realtime; guest receipts require a hashed random capability token.
 - Staff permissions are stored in user_roles and enforced in server functions/RPCs; profile fields never grant access.
 - Share pricing and stage rules through order-rules.js and receipt lines through receipt.js so checkout, server, staff and printed totals agree.
+- menu_items is the authoritative editable catalog; server checkout uses its current availability and prices, and a shared menu provider invalidates reads on Realtime changes.
+- Menu images use a private bucket with row-scoped public signed reads and employee-only writes; soft deletion retains order snapshots and emits updates.

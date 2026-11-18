@@ -30,6 +30,17 @@ describe('Order stages', () => {
   });
 });
 describe('Trusted totals', () => {
+  it('uses employee-edited prices from the supplied catalog', () => {
+    const items = priceOrderItems([{ productId: 'custom', key: 'custom', quantity: 2 }], [{ id: 'custom', name: 'Employee Item', category: 'Sides', price: 7.25, available: true }]);
+    expect(items[0].price).toBe(7.25);
+    expect(calculateOrderTotal(items, 'Pickup').subtotal).toBe(14.5);
+  });
+  it('rejects unavailable employee items', () => {
+    expect(() => priceOrderItems([{ productId: 'custom', key: 'custom', quantity: 1 }], [{ id: 'custom', category: 'Sides', price: 7.25, available: false }])).toThrow('no longer available');
+  });
+  it('rejects deleted employee items', () => {
+    expect(() => priceOrderItems([{ productId: 'custom', key: 'custom', quantity: 1 }], [{ id: 'custom', category: 'Sides', price: 7.25, deleted: true }])).toThrow('no longer available');
+  });
   it('recalculates drink price rather than trusting the browser', () => {
     const items = priceOrderItems([{ productId: 'coca-cola-original', key: 'test', size: '2 L Bottle', quantity: 2, price: 0.01 }]);
     expect(items[0].price).toBe(4.49);

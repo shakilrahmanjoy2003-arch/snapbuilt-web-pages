@@ -12,7 +12,7 @@ export const getMenu = createServerFn({ method: 'GET' }).handler(async () => {
   if (error) throw new Error('Could not load menu');
   const paths = (data || []).map(row => row.image_path).filter(Boolean);
   const signed = paths.length ? await client.storage.from('menu-images').createSignedUrls(paths, 3600) : { data: [] };
-  return (data || []).map(row => ({ ...row, price: Number(row.price), image_url: signed.data?.find(image => image.path === row.image_path)?.signedUrl?.replace(url, import.meta.env.VITE_SUPABASE_URL) || '' }));
+  return (data || []).map(row => ({ ...row, price: Number(row.price), image_url: signed.data?.find(image => image.path === row.image_path)?.signedUrl?.replace(url, import.meta.env['VITE_SUPABASE_URL']) || '' }));
 });
 
 export const getEmployeeAccess = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {

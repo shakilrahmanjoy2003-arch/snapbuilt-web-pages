@@ -1,0 +1,2 @@
+DROP POLICY menu_photo_read ON storage.objects;
+CREATE POLICY menu_photo_read ON storage.objects FOR SELECT TO anon,authenticated USING (bucket_id = 'menu-images' AND EXISTS(SELECT 1 FROM public.menu_items m WHERE m.image_path = storage.objects.name AND NOT m.deleted));
