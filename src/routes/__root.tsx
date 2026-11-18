@@ -11,6 +11,7 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
+import { MenuProvider } from '@/components/MenuContext';
 
 import appCss from "../styles.css?url";
 import { CartProvider } from "../CartContext.jsx";
@@ -140,11 +141,13 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <CartProvider>
+        <MenuProvider>
         <div className="app">
           <Outlet />
-          <div className="staff-link">{signedIn ? <><Link to="/staff">Staff Orders</Link><Button variant="link" onClick={signOut}>Sign Out</Button></> : <Link to="/auth">Staff Sign In</Link>}</div>
+          <div className="staff-link">{signedIn ? <><Link to="/staff">Employee Dashboard</Link><Button variant="link" onClick={signOut}>Sign Out</Button></> : <Link to="/auth">Employee Sign In</Link>}</div>
           <Navbar />
         </div>
+        </MenuProvider>
       </CartProvider>
     </QueryClientProvider>
   );

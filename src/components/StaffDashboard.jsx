@@ -7,18 +7,24 @@ import { supabase } from '../integrations/supabase/client';
 import { Button } from './ui/button';
 import { money } from '../CartContext';
 import Receipt from './Receipt';
+import EmployeeMenu from './EmployeeMenu';
+import { getEmployeeAccess } from '../lib/menu.functions';
 
 export default function StaffDashboard() {
+  const accessFn = useServerFn(getEmployeeAccess);
+  const { data: access, isPending: accessPending } = useQuery({ queryKey: ['employee-access'], queryFn: () => accessFn() });
+  const [tab, setTab] = useState('Orders');
   const fetchOrders = useServerFn(getStaffOrders); const updateStatus = useServerFn(updateOrderStatus);
-  const { data: orders = [], error, refetch } = useQuery({ queryKey: ['staff-orders'], queryFn: () => fetchOrders() });
+  const { data: orders = [], error, refetch } = useQuery({ queryKey: ['staff-orders'], queryFn: () => fetchOrders(), enabled: access?.allowed === true });
   const [selected, setSelected] = useState(null); const [busy, setBusy] = useState(''); const [message, setMessage] = useState('');
   const [profile, setProfile] = useState(null); const [profileMessage, setProfileMessage] = useState('');
   useEffect(() => {
+    if (!access?.allowed) return;
     let active = true;
     supabase.auth.getUser().then(async ({ data }) => { if (!data.user) return; const result = await supabase.from('profiles').select('*').eq('id', data.user.id).maybeSingle(); if (active) setProfile(result.data); });
     const channel = supabase.channel(`staff-orders-${crypto.randomUUID()}`).on('postgres_changes', { event: '*', schema: 'public', table: 'order_progress' }, () => refetch()).subscribe(status => { if (status === 'SUBSCRIBED') refetch(); });
     return () => { active = false; supabase.removeChannel(channel); };
-  }, [refetch]);
+  }, [refetch, access?.allowed]);
   async function changeStatus(order) {
     const stages = getStatusSteps(order.orderType); const status = order.progress?.status; const next = stages[stages.indexOf(status) + 1]; if (!next) return;
     setBusy(order.id); setMessage('');

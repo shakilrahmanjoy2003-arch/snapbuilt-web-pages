@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(menuQueryOptions),
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },
@@ -22,13 +23,14 @@ import { useCart, money } from "../CartContext";
 import MenuProduct from '../components/MenuProduct';
 import { Button } from '../components/ui/button';
 import { filterDrinks } from '../lib/order-rules';
+import { useMenu, menuQueryOptions } from '../components/MenuContext';
 
 function Home() {
   const [category, setCategory] = useState("Pizzas");
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState('');
   const [brand, setBrand] = useState('All');
-  const { addToCart } = useCart();
+  const { menu: MENU, loading, error } = useMenu();
 
   const categoryProducts = category === 'Drinks' ? filterDrinks(MENU, brand) : MENU.filter(p => p.category === category);
   const products = (search.trim() ? MENU.filter(p => category !== 'Drinks' || brand === 'All' || p.category !== 'Drinks' || p.brand === brand) : categoryProducts).filter(p => p.name.toLowerCase().includes(search.trim().toLowerCase()));
@@ -58,7 +60,8 @@ function Home() {
 
       <div className="product-list">
         {products.map(p => <MenuProduct key={p.id} product={p} onAdded={showAdded} />)}
-        {!products.length && <p className="muted">No matching menu items.</p>}
+        {error && <p className="error">Menu temporarily unavailable.</p>}
+        {!products.length && <p className="muted">{loading ? 'Loading menu…' : 'No matching menu items.'}</p>}
       </div>
 
       {message && <div className="toast">{message}</div>}

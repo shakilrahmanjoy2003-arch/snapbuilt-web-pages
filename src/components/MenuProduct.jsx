@@ -9,7 +9,7 @@ export default function MenuProduct({ product, onAdded }) {
   const [quantity, setQuantity] = useState(1);
   const [imageFailed, setImageFailed] = useState(false);
   const { addToCart } = useCart();
-  const price = product.sizes?.find(s => s.name === size)?.price || product.price;
+  const price = product.sizes?.find(s => s.name === size)?.price ?? product.price;
   function handleAdd() {
     addToCart({ productId: product.id, key: [product.id, size].join('|'), name: product.name, size, price }, quantity);
     onAdded(product.name);
@@ -19,7 +19,7 @@ export default function MenuProduct({ product, onAdded }) {
     <div className="product-info"><h3>{product.name}</h3><p className="muted">{product.description}</p>
       {product.sizes && <select className="input product-size" aria-label={`${product.name} size`} value={size} onChange={e => setSize(e.target.value)}>{product.sizes.map(s => <option key={s.name}>{s.name}</option>)}</select>}
       {product.category !== 'Pizzas' && <div className="qty product-quantity"><Button variant="ghost" size="icon" title="Decrease quantity" aria-label={`Decrease ${product.name} quantity`} disabled={quantity === 1} onClick={() => setQuantity(q => q - 1)}><Minus /></Button><span>{quantity}</span><Button variant="ghost" size="icon" title="Increase quantity" aria-label={`Increase ${product.name} quantity`} disabled={quantity === 99} onClick={() => setQuantity(q => q + 1)}><Plus /></Button></div>}
-      <div className="product-bottom"><span className="price">{product.category === 'Pizzas' ? 'From ' : ''}{money(price)}</span>{product.category === 'Pizzas' ? <Button asChild className="btn btn-small"><Link to="/customize/$id" params={{ id: product.id }}>Customize</Link></Button> : <Button className="btn btn-small" onClick={handleAdd}>Add to Cart</Button>}</div>
+      <div className="product-bottom"><span className="price">{product.category === 'Pizzas' ? 'From ' : ''}{money(price)}</span>{product.available === false ? <span className="status">Unavailable</span> : product.category === 'Pizzas' ? <Button asChild className="btn btn-small"><Link to="/customize/$id" params={{ id: product.id }}>Customize</Link></Button> : <Button className="btn btn-small" onClick={handleAdd}>Add to Cart</Button>}</div>
     </div>
   </article>;
 }

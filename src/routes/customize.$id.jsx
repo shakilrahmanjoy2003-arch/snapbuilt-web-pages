@@ -25,6 +25,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { MENU, SIZES, CRUSTS, EXTRA_TOPPINGS } from "../data/menu";
 import { useCart, money } from "../CartContext";
 import { Button } from '../components/ui/button';
+import { useMenu } from '../components/MenuContext';
 
 // Price = base price + size extra + each selected topping.
 export function calculatePizzaPrice(basePrice, sizeName, toppingNames) {
@@ -43,6 +44,7 @@ function toggle(list, value) {
 }
 
 function CustomizePizza({ id }) {
+  const { menu: MENU, loading } = useMenu();
   const pizza = MENU.find((p) => p.id === id);
   const navigate = useNavigate();
   const { addToCart } = useCart();
@@ -52,7 +54,7 @@ function CustomizePizza({ id }) {
   const [toppings, setToppings] = useState([]);
   const [removed, setRemoved] = useState([]);
 
-  if (!pizza) return <div className="page"><p>Pizza not found.</p><Link to="/">Back</Link></div>;
+  if (!pizza || pizza.available === false) return <div className="page"><p>{loading ? 'Loading pizza…' : 'Pizza unavailable.'}</p><Link to="/">Back</Link></div>;
 
   const price = calculatePizzaPrice(pizza.price, size, toppings);
 

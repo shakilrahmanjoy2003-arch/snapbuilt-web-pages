@@ -14,9 +14,11 @@ async function hashToken(token: string) {
 // Guest checkout is public, but prices and choices are validated on the server.
 export const createOrder = createServerFn({ method: 'POST' }).inputValidator(input => orderSchema.parse(input)).handler(async ({ data }) => {
   if (data.orderType === 'Delivery' && (!data.street.trim() || !data.city.trim() || !data.postal.trim())) throw new Error('Full delivery address required');
-  const items = priceOrderItems(data.items);
-  const totals = calculateOrderTotal(items, data.orderType);
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const { data: menu, error: menuError } = await supabaseAdmin.from('menu_items').select('*').in('id', data.items.map(item => item.productId));
+  if (menuError) throw new Error('Menu temporarily unavailable');
+  const items = priceOrderItems(data.items, (menu || []).map(row => ({ ...row, price: Number(row.price), sizes: row.sizes || undefined })));
+  const totals = calculateOrderTotal(items, data.orderType);
   const receiptHash = await hashToken(data.receiptToken);
   const details = { name: data.name, phone: data.phone, street: data.street, city: data.city, postal: data.postal, orderType: data.orderType, payment: data.payment, paymentStatus: data.payment === 'Pay Online (Demo Only)' ? 'Simulated — not paid' : 'Payment due', items, ...totals };
   const { data: order, error } = await supabaseAdmin.rpc('create_pizza_order', { request_id: data.requestId, token_hash: receiptHash, order_details: details });

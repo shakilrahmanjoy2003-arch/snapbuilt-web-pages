@@ -15,9 +15,10 @@ export function calculateOrderTotal(items, orderType) {
 }
 
 // Rebuild items from the menu instead of trusting prices sent by a browser.
-export function priceOrderItems(items) {
+export function priceOrderItems(items, menu = MENU) {
   return items.map(item => {
-    const product = MENU.find(p => p.id === item.productId);
+    const product = menu.find(p => p.id === item.productId);
+    if (product?.available === false || product?.deleted) throw new Error('This item is no longer available');
     if (!product || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 99) throw new Error('Invalid order item');
     let price = product.price;
     let size = item.size || '';
