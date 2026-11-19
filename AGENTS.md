@@ -16,3 +16,5 @@
 - Share pricing and stage rules through order-rules.js and receipt lines through receipt.js so checkout, server, staff and printed totals agree.
 - menu_items is the authoritative editable catalog; server checkout uses its current availability and prices, and a shared menu provider invalidates reads on Realtime changes.
 - Menu images use a private bucket with row-scoped public signed reads and employee-only writes; soft deletion retains order snapshots and emits updates.
+- Mount the CSS-only opening screen once in the root shell after hydration; internal navigation must not restart it, and reduced-motion users bypass it.
+- Keep licensed drink-photo pointers and attribution together in the drink-photo catalog; employee-uploaded images override defaults so edits remain authoritative.

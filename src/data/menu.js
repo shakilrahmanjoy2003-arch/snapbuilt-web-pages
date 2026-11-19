@@ -13,6 +13,7 @@ import cinnamon from '../assets/dessert-cinnamon.jpg';
 import iceCream from '../assets/dessert-ice-cream.jpg';
 import sundae from '../assets/dessert-sundae.jpg';
 import mousse from '../assets/dessert-mousse.jpg';
+import { drinkPhotos } from './drink-photos';
 
 export const CATEGORIES = ["Pizzas", "Sides", "Drinks", "Desserts", "Combos"];
 
@@ -35,7 +36,7 @@ export const DRINK_SIZES = [
   { name: '2 L Bottle', price: 4.49 },
 ];
 // Image URLs live here; unavailable licensed product photos use a clear fallback.
-export const DRINK_IMAGES = {};
+export const DRINK_IMAGES = Object.fromEntries(Object.entries(drinkPhotos).map(([id, photo]) => [id, photo.url]));
 const drinkGroups = {
   'Coca-Cola': ['Coca-Cola Original', 'Coca-Cola Zero Sugar', 'Diet Coke', 'Sprite', 'Sprite Zero', 'Fanta Orange', 'Fanta Grape', 'Barq’s Root Beer'],
   Pepsi: ['Pepsi', 'Diet Pepsi', 'Pepsi Zero Sugar', '7UP', 'Mountain Dew', 'Crush Orange', 'Crush Grape', 'Mug Root Beer'],

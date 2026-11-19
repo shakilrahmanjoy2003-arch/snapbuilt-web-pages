@@ -1,4 +1,7 @@
 # Pizza Mont Royal updates
+- [ ] Add a lightweight 2.5-second opening animation with Skip and reduced-motion support.
+- [ ] Verify separate employee login, authorized menu changes, image uploads and live customer updates.
+- [ ] Replace missing drink images with licensed matching photos and verify mobile/web loading.
 - [ ] Rename the app Pizza Mont Royal everywhere while preserving its current design.
 - [ ] Add secure employee menu add/edit/delete, image uploads, availability, persisted in Cloud with live customer updates.
 - [x] Enable Cloud, staff profiles and secure staff access screens.

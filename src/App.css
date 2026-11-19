@@ -17,6 +17,17 @@ h3 { font-size: 17px; }
 a { color: inherit; text-decoration: none; }
 
 .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--white); padding-bottom: 80px; }
+.opening-screen { position: fixed; inset: 0; z-index: 100; background: var(--red); color: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; animation: opening-fade 250ms ease-out; }
+.opening-brand { text-align: center; animation: opening-rise 650ms ease-out both; }
+.opening-brand h1 { font-size: 40px; line-height: 1.1; margin-top: 26px; letter-spacing: 0; }
+.opening-pizza { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; animation: pizza-turn 2200ms ease-out both; }
+.opening-line { height: 3px; width: 64px; margin: 24px auto 0; background: var(--white); transform-origin: left; animation: opening-progress 2500ms linear; }
+.opening-skip { position: absolute; bottom: max(32px, env(safe-area-inset-bottom)); color: var(--white); font-size: 16px; }
+@keyframes opening-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes opening-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pizza-turn { from { transform: rotate(-55deg) scale(.85); } to { transform: rotate(0) scale(1); } }
+@keyframes opening-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .opening-screen, .opening-brand, .opening-pizza, .opening-line { animation: none; } }
 .page { padding: 16px; }
 .muted { color: var(--grey-text); margin: 2px 0; font-size: 14px; }
 .small { font-size: 12px; }
@@ -93,6 +104,9 @@ a { color: inherit; text-decoration: none; }
 .product-bottom { flex-wrap: wrap; gap: 8px; }
 .product-placeholder { width: 96px; height: 96px; flex-shrink: 0; background: var(--grey); color: var(--grey-text); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; border-radius: 8px; font-size: 11px; }
 .drink-img { object-fit: contain; border-radius: 8px; }
+.photo-credit { font-size: 11px; color: var(--grey-text); margin: 6px 0; overflow-wrap: anywhere; }
+.photo-credit summary { cursor: pointer; }
+.photo-credit a { text-decoration: underline; }
 .product-size { padding: 7px; margin: 8px 0; font-size: 14px; }
 .product-quantity { gap: 10px; margin-top: 8px; }
 .brand-tabs .tab { font-size: 13px; padding: 8px 10px; }
