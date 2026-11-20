@@ -1,4 +1,6 @@
 # Pizza Mont Royal updates
+- [ ] Fix verification/resend/password recovery and verify employee authorization and saves.
+- [ ] Replace unsuitable drink photos with licensed, product-only size-matched pictures; identify any unavailable photos.
 - [ ] Add a lightweight 2.5-second opening animation with Skip and reduced-motion support.
 - [ ] Verify separate employee login, authorized menu changes, image uploads and live customer updates.
 - [ ] Replace missing drink images with licensed matching photos and verify mobile/web loading.

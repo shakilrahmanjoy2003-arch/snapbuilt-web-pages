@@ -13,6 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { MenuProvider } from '@/components/MenuContext';
 import OpeningScreen from '@/components/OpeningScreen';
+import { emailLinkError } from '@/lib/auth-rules';
 
 import appCss from "../styles.css?url";
 import { CartProvider } from "../CartContext.jsx";
@@ -125,6 +126,9 @@ function RootComponent() {
   const router = useRouter();
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
+    if (window.location.pathname === '/' && emailLinkError(window.location.hash, window.location.search)) {
+      router.navigate({ to: '/auth' });
+    }
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setSignedIn(Boolean(session));
       if (event === 'PASSWORD_RECOVERY') { sessionStorage.setItem('pizza-recovery', 'yes'); router.navigate({ to: '/reset-password' }); }

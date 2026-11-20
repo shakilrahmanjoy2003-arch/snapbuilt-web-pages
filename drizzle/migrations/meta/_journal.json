@@ -36,6 +36,13 @@
       "when": 1795013630048,
       "tag": "0004_correct_menu_photo_read_scope",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795153303793,
+      "tag": "0005_require_verified_employee_access",
+      "breakpoints": true
     }
   ]
 }
