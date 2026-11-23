@@ -1,5 +1,13 @@
 # Drink photograph credits
 
+## Current approved photo
+
+Pepsi 355 mL Canadian can: Chris Woodrich / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Source and licensing](https://commons.wikimedia.org/wiki/File:Pepsi_355_ml,_Canada_(obverse),_2026-03-05.jpg). Resized to 700 pixels and converted to WebP; adaptation remains CC BY-SA 4.0. Shown only for 355 mL Can. Trademarks belong to their owners.
+
+The previous images below are retained only as an archival attribution record, and are no longer used as menu defaults because packaging sizes/backgrounds were unsuitable. Other sizes need verified photos or restaurant-owned images; no substitute packaging is shown.
+
+## Retired photo credits
+
 Photographs supplied by Open Food Facts under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Downloaded November 19, 2026, without image edits. Packaging artwork and trademarks belong to their respective owners. Regional packaging and sizes may vary; generic water/lemonade products show representative branded examples.
 
 - **Coca-Cola Original** — Photo: super-pj / Open Food Facts, CC BY-SA 3.0. [Source](https://world.openfoodfacts.org/product/5449000000439) · [Original image](https://images.openfoodfacts.net/images/products/544/900/000/0439/front_en.292.400.jpg)

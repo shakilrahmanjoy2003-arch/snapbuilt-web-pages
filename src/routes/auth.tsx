@@ -4,8 +4,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { emailLinkError } from '@/lib/auth-rules';
 
-export const Route = createFileRoute('/auth')({ head: () => ({ meta: [{ title: 'Staff Sign In – Pizza Mont Royal' }, { name: 'description', content: 'Secure restaurant staff access.' }, { property: 'og:title', content: 'Staff Sign In – Pizza Mont Royal' }, { property: 'og:description', content: 'Secure restaurant staff access.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }), component: StaffAuth });
+export const Route = createFileRoute('/auth')({ validateSearch: (search: Record<string, unknown>): { emailLinkExpired?: boolean } => ({ emailLinkExpired: search['emailLinkExpired'] === true || search['emailLinkExpired'] === 'true' }), head: () => ({ meta: [{ title: 'Staff Sign In – Pizza Mont Royal' }, { name: 'description', content: 'Secure restaurant staff access.' }, { property: 'og:title', content: 'Staff Sign In – Pizza Mont Royal' }, { property: 'og:description', content: 'Secure restaurant staff access.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }), component: StaffAuth });
 function StaffAuth() {
+  const { emailLinkExpired } = Route.useSearch();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
@@ -14,12 +15,13 @@ function StaffAuth() {
   const [message, setMessage] = useState('');
   const navigate = useNavigate();
   useEffect(() => {
-    const error = emailLinkError(window.location.hash, window.location.search);
+    const error = emailLinkError(window.location.hash, window.location.search) || sessionStorage.getItem('pizza-email-link-error') || (emailLinkExpired ? 'This email link has expired or is invalid. Request a new verification or password reset email.' : '');
+    sessionStorage.removeItem('pizza-email-link-error');
     if (error) { setMessage(error); window.history.replaceState(null, '', window.location.pathname); }
     else supabase.auth.getUser().then(({ data }) => {
       if (data.user?.email_confirmed_at && sessionStorage.getItem('pizza-recovery') !== 'yes') navigate({ to: '/staff', replace: true });
     });
-  }, [navigate]);
+  }, [navigate, emailLinkExpired]);
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setMessage('');
     try {

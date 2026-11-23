@@ -1,0 +1,10 @@
+CREATE TABLE public.menu_revision (id boolean PRIMARY KEY DEFAULT true CHECK (id), revision bigint NOT NULL DEFAULT 0);
+GRANT SELECT ON public.menu_revision TO anon, authenticated;
+GRANT ALL ON public.menu_revision TO service_role;
+ALTER TABLE public.menu_revision ENABLE ROW LEVEL SECURITY;
+CREATE POLICY read_menu_revision ON public.menu_revision FOR SELECT TO anon, authenticated USING (true);
+INSERT INTO public.menu_revision(id,revision) SELECT true,0;
+CREATE FUNCTION public.notify_menu_change() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN UPDATE public.menu_revision SET revision=revision+1 WHERE id=true; RETURN NULL; END $$;
+REVOKE ALL ON FUNCTION public.notify_menu_change() FROM PUBLIC, anon, authenticated;
+CREATE TRIGGER menu_changed AFTER INSERT OR UPDATE OR DELETE ON public.menu_items FOR EACH STATEMENT EXECUTE FUNCTION public.notify_menu_change();
+ALTER PUBLICATION supabase_realtime ADD TABLE public.menu_revision;

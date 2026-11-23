@@ -1,6 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { emailLinkError } from '../lib/auth-rules';
 
 export const Route = createFileRoute("/")({
+  beforeLoad: ({ location }) => {
+    if (emailLinkError(location.hash, location.searchStr)) throw redirect({ to: '/auth', search: { emailLinkExpired: true } });
+  },
   loader: ({ context }) => context.queryClient.ensureQueryData(menuQueryOptions),
   head: () => ({
     meta: [

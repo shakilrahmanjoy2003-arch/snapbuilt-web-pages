@@ -1,15 +1,16 @@
 # Pizza Mont Royal updates
-- [ ] Fix verification/resend/password recovery and verify employee authorization and saves.
-- [ ] Replace unsuitable drink photos with licensed, product-only size-matched pictures; identify any unavailable photos.
-- [ ] Add a lightweight 2.5-second opening animation with Skip and reduced-motion support.
-- [ ] Verify separate employee login, authorized menu changes, image uploads and live customer updates.
-- [ ] Replace missing drink images with licensed matching photos and verify mobile/web loading.
-- [ ] Rename the app Pizza Mont Royal everywhere while preserving its current design.
-- [ ] Add secure employee menu add/edit/delete, image uploads, availability, persisted in Cloud with live customer updates.
+- [x] Add verification resend and expired-link recovery; enforce verified employee access and test staff saves.
+- [ ] Verify delivery of the affected employee's verification/reset emails — waiting for their email address and inbox confirmation.
+- [ ] Grant the intended employee access — waiting for the user's account choice; existing accounts are verified but have no approved role.
+- [x] Replace Pepsi 355 mL with a licensed product-only photo; stop displaying wrong-size and unsuitable defaults.
+- [ ] Add the remaining exact-size licensed drink photos — no verified suitable sources found; generic drink brands await the user's answer.
+- [x] Add a lightweight 2.5-second opening animation with Skip and reduced-motion support.
+- [x] Verify separate employee access, menu add/edit/delete, image upload/replacement, availability and live updates, including public soft-delete notifications.
+- [x] Rename the app Pizza Mont Royal while preserving its design.
+- [x] Save employee menu changes in Cloud with clear success/error messages.
 - [x] Enable Cloud, staff profiles and secure staff access screens.
 - [x] Save orders and implement genuine staff status updates with customer Realtime tracking.
 - [x] Add customer and staff receipts, PDF downloads, and 80 mm printing.
 - [x] Expand drinks and desserts with sizes, quantities, generated dessert photos, and search.
 - [x] Verify customization, drink/dessert ordering, delivery checkout, saved receipts, PDF download, print invocation, mobile layout and signed-out staff redirect.
-- [ ] Verify signed-in staff updates, profile signup trigger, and synchronized customer/staff receipts — blocked by no staff account or approved staff role. User must create/confirm a staff account and identify it for access approval.
-- [ ] Add authentic beverage photos — blocked by unavailable verified licensed matching images; placeholders remain rather than fake packaging.
+- [x] Verify signed-in staff updates and synchronized customer/staff receipts using a temporary approved test account.

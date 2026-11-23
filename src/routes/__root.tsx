@@ -126,7 +126,9 @@ function RootComponent() {
   const router = useRouter();
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
-    if (window.location.pathname === '/' && emailLinkError(window.location.hash, window.location.search)) {
+    const linkError = emailLinkError(window.location.hash, window.location.search);
+    if (window.location.pathname === '/' && linkError) {
+      sessionStorage.setItem('pizza-email-link-error', linkError);
       router.navigate({ to: '/auth' });
     }
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {

@@ -68,6 +68,21 @@ export type Database = {
         }
         Relationships: []
       }
+      menu_revision: {
+        Row: {
+          id: boolean
+          revision: number
+        }
+        Insert: {
+          id?: boolean
+          revision?: number
+        }
+        Update: {
+          id?: boolean
+          revision?: number
+        }
+        Relationships: []
+      }
       order_progress: {
         Row: {
           estimated_at: string

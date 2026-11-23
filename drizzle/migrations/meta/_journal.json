@@ -43,6 +43,13 @@
       "when": 1795153303793,
       "tag": "0005_require_verified_employee_access",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795420675487,
+      "tag": "0006_notify_public_menu_deletions",
+      "breakpoints": true
     }
   ]
 }

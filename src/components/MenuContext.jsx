@@ -10,13 +10,15 @@ export function MenuProvider({ children }) {
   const queryClient = useQueryClient();
   const { data = [], isPending, error } = useQuery({ ...menuQueryOptions, refetchInterval: 300000 });
   useEffect(() => {
-    const channel = supabase.channel(`menu-${crypto.randomUUID()}`).on('postgres_changes', { event: '*', schema: 'public', table: 'menu_items' }, () => queryClient.invalidateQueries({ queryKey: ['menu'] })).subscribe(status => { if (status === 'SUBSCRIBED') queryClient.invalidateQueries({ queryKey: ['menu'] }); });
+    // Deleted products cannot emit readable rows to customers; the safe revision
+    // counter signals every change without revealing hidden product data.
+    const channel = supabase.channel(`menu-${crypto.randomUUID()}`).on('postgres_changes', { event: '*', schema: 'public', table: 'menu_revision' }, () => queryClient.invalidateQueries({ queryKey: ['menu'] })).subscribe(status => { if (status === 'SUBSCRIBED') queryClient.invalidateQueries({ queryKey: ['menu'] }); });
     return () => { supabase.removeChannel(channel); };
   }, [queryClient]);
   const menu = data.map(row => {
     const photo = row.category === 'Drinks' ? drinkPhotos[row.id] : null;
     const savedImage = row.image_url || assets[`../assets/${row.image_asset}`];
-    return { ...row, image: savedImage || photo?.url || '', photoCredit: !savedImage ? photo : null, sizes: row.sizes || undefined };
+    return { ...row, image: savedImage || photo?.url || '', uploadedImage: savedImage || '', photoCredit: !savedImage ? photo : null, sizes: row.sizes || undefined };
   });
   return <MenuContext.Provider value={{ menu, loading: isPending, error }}>{children}</MenuContext.Provider>;
 }
