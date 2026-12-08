@@ -18,7 +18,8 @@ export const Route = createFileRoute("/checkout")({
 import { useRef, useState } from "react";
 import { useServerFn } from '@tanstack/react-start';
 import { createOrder } from '../lib/orders.functions';
-import { calculateOrderTotal } from '../lib/order-rules';
+import { calculateOrderTotal, priceOrderItems } from '../lib/order-rules';
+import { useMenu } from '../components/MenuContext';
 import { Button } from '../components/ui/button';
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCart, money } from "../CartContext";
@@ -26,6 +27,7 @@ import { TAX_RATE } from "../data/menu";
 
 function Checkout() {
   const { cart, placeOrder } = useCart();
+  const { menu } = useMenu();
   const navigate = useNavigate();
 
   const [orderType, setOrderType] = useState("Pickup");
@@ -45,7 +47,10 @@ function Checkout() {
     );
   }
 
-  const { subtotal, deliveryFee, tax, total } = calculateOrderTotal(cart, orderType);
+  // Show the employee's latest prices and availability before the customer orders.
+  let currentItems = cart; let menuProblem = '';
+  try { if (menu.length) currentItems = priceOrderItems(cart, menu); } catch (err) { menuProblem = err.message + '. Please update your cart.'; }
+  const { subtotal, deliveryFee, tax, total } = calculateOrderTotal(currentItems, orderType);
 
   // Update one form field by its name.
   function handleChange(e) {
@@ -59,7 +64,7 @@ function Checkout() {
     if (orderType === "Delivery" && (!form.street.trim() || !form.city.trim() || !form.postal.trim()))
       return setError("Please fill in your full delivery address.");
     setError("");
-    if (busy) return;
+    if (busy || menuProblem) return;
     setBusy(true);
     if (!request.current) request.current = { requestId: crypto.randomUUID(), receiptToken: crypto.randomUUID() };
     try {
