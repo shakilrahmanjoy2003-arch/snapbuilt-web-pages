@@ -1,7 +1,7 @@
 # Pizza Mont Royal updates
 - [x] Add verification resend and expired-link recovery; enforce verified employee access and test staff saves.
-- [ ] Verify delivery of the affected employee's verification/reset emails — waiting for their email address and inbox confirmation.
-- [ ] Grant the intended employee access — waiting for the user's account choice; existing accounts are verified but have no approved role.
+- [x] Confirmed the reported employee email is already verified; access was blocked only by missing approval.
+- [x] Grant employee access to the approved account.
 - [x] Replace Pepsi 355 mL with a licensed product-only photo; stop displaying wrong-size and unsuitable defaults.
 - [ ] Add the remaining exact-size licensed drink photos, using Naya and Eska for water — no verified clean, size-matched licensed sources found yet; lemonade brand unconfirmed.
 - [x] Add a lightweight 2.5-second opening animation with Skip and reduced-motion support.
