@@ -25,13 +25,14 @@ export type Database = {
           id: string
           image_asset: string | null
           image_path: string | null
-          ingredients: Json
+          ingredients: NonNullable<Json>
           name: string
           price: number
           sizes: Json | null
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           brand?: string | null
@@ -42,7 +43,7 @@ export type Database = {
           id: string
           image_asset?: string | null
           image_path?: string | null
-          ingredients?: Json
+          ingredients?: NonNullable<Json>
           name: string
           price: number
           sizes?: Json | null
@@ -59,7 +60,7 @@ export type Database = {
           id?: string
           image_asset?: string | null
           image_path?: string | null
-          ingredients?: Json
+          ingredients?: NonNullable<Json>
           name?: string
           price?: number
           sizes?: Json | null
@@ -73,6 +74,7 @@ export type Database = {
           id: boolean
           revision: number
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           revision?: number
@@ -86,15 +88,16 @@ export type Database = {
       order_progress: {
         Row: {
           estimated_at: string
-          history: Json
+          history: NonNullable<Json>
           id: string
           order_type: string
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           estimated_at: string
-          history?: Json
+          history?: NonNullable<Json>
           id: string
           order_type: string
           status?: string
@@ -102,7 +105,7 @@ export type Database = {
         }
         Update: {
           estimated_at?: string
-          history?: Json
+          history?: NonNullable<Json>
           id?: string
           order_type?: string
           status?: string
@@ -121,21 +124,22 @@ export type Database = {
       pizza_orders: {
         Row: {
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           order_number: string
           receipt_token_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          details: Json
+          details: NonNullable<Json>
           id?: string
           order_number: string
           receipt_token_hash: string
         }
         Update: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           order_number?: string
           receipt_token_hash?: string
@@ -148,6 +152,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string
           display_name?: string
@@ -166,6 +171,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -194,7 +200,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_staff: { Args: never; Returns: boolean }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       update_order_status: {
         Args: { expected_status: string; new_status: string; order_id: string }
         Returns: undefined
