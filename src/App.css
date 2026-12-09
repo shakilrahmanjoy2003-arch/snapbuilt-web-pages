@@ -103,6 +103,8 @@ a { color: inherit; text-decoration: none; }
 .product-info { min-width: 0; }
 .product-bottom { flex-wrap: wrap; gap: 8px; }
 .product-placeholder { width: 96px; height: 96px; flex-shrink: 0; background: var(--grey); color: var(--grey-text); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; border-radius: 8px; font-size: 11px; }
+.drink-icon { width: 96px; height: 96px; flex-shrink: 0; background: #fff; border: 1px solid var(--grey); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; color: var(--grey-text); }
+.drink-icon svg { height: 70%; width: auto; }
 .drink-img { object-fit: contain; border-radius: 8px; }
 .photo-credit { font-size: 11px; color: var(--grey-text); margin: 6px 0; overflow-wrap: anywhere; }
 .photo-credit summary { cursor: pointer; }
@@ -136,7 +138,7 @@ a { color: inherit; text-decoration: none; }
 .delete-confirm { border: 1px solid var(--red); border-radius: 8px; padding: 12px; margin: 12px 0; }
 @media (max-width: 380px) {
   .product { gap: 8px; padding: 10px; }
-  .product-img, .product-emoji, .product-placeholder { width: 76px; height: 76px; }
+  .product-img, .product-emoji, .product-placeholder, .drink-icon { width: 76px; height: 76px; }
   .tab { padding: 9px 12px; }
 }
 @media print {

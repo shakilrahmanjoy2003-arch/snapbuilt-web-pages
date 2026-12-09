@@ -4,6 +4,7 @@ import { ImageOff, Minus, Plus } from 'lucide-react';
 import { Button } from './ui/button';
 import { money, useCart } from '../CartContext';
 import { getDrinkPhoto } from '../data/drink-photos';
+import DrinkIcon from './DrinkIcon';
 
 export default function MenuProduct({ product, onAdded }) {
   const [size, setSize] = useState(product.sizes?.[0]?.name || '');
@@ -19,7 +20,7 @@ export default function MenuProduct({ product, onAdded }) {
     onAdded(product.name);
   }
   return <article className="card product">
-    {image && !imageFailed ? <img src={image} alt={`${product.name}${product.category === 'Drinks' ? ' · ' + size : ''}`} className={product.category === 'Drinks' ? 'product-img drink-img' : 'product-img'} width={96} height={96} loading="lazy" onError={() => setImageFailed(true)} /> : product.emoji ? <div className="product-emoji">{product.emoji}</div> : <div className="product-placeholder" aria-label="Product photo unavailable"><ImageOff size={25} /><span>Photo unavailable</span></div>}
+    {image && !imageFailed ? <img src={image} alt={`${product.name}${product.category === 'Drinks' ? ' · ' + size : ''}`} className={product.category === 'Drinks' ? 'product-img drink-img' : 'product-img'} width={96} height={96} loading="lazy" onError={() => setImageFailed(true)} /> : product.category === 'Drinks' ? <DrinkIcon id={product.id} size={size} /> : product.emoji ? <div className="product-emoji">{product.emoji}</div> : <div className="product-placeholder" aria-label="Product photo unavailable"><ImageOff size={25} /><span>Photo unavailable</span></div>}
     <div className="product-info"><h3>{product.name}</h3><p className="muted">{product.description}</p>
       {photo && <details className="photo-credit"><summary>Photo credit</summary><a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}</a> · <a href={photo.license} target="_blank" rel="noreferrer">License</a></details>}
       {product.sizes && <select className="input product-size" aria-label={`${product.name} size`} value={size} onChange={e => setSize(e.target.value)}>{product.sizes.map(s => <option key={s.name}>{s.name}</option>)}</select>}
