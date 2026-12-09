@@ -1,27 +1,23 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../integrations/supabase/client';
+import { getOrderProgress } from '../lib/orders.functions';
 
-// Subscribe before fetching, then read again after reconnection to avoid missed changes.
-export function useOrderProgress(id) {
+// Checks the order status every 10 seconds using the private receipt token.
+export function useOrderProgress(id, token) {
   const [progress, setProgress] = useState(null);
   const [error, setError] = useState('');
   const [connected, setConnected] = useState(false);
   useEffect(() => {
-    if (!/^[0-9a-f-]{36}$/i.test(id)) return;
+    if (!/^[0-9a-f-]{36}$/i.test(id) || !token) return;
     let active = true;
     async function getOrderStatus() {
-      const { data, error: readError } = await supabase.from('order_progress').select('*').eq('id', id).maybeSingle();
-      if (!active) return;
-      if (readError) setError('Tracking is temporarily unavailable.');
-      else { setProgress(data); setError(''); }
+      try {
+        const data = await getOrderProgress({ data: { id, token } });
+        if (active) { setProgress(data); setError(''); setConnected(true); }
+      } catch { if (active) { setError('Tracking is temporarily unavailable.'); setConnected(false); } }
     }
-    const channel = supabase.channel(`tracking-${id}-${crypto.randomUUID()}`).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'order_progress', filter: `id=eq.${id}` }, payload => { if (active) setProgress(payload.new); }).subscribe(status => {
-      if (!active) return;
-      setConnected(status === 'SUBSCRIBED');
-      if (status === 'SUBSCRIBED') getOrderStatus();
-    });
     getOrderStatus();
-    return () => { active = false; supabase.removeChannel(channel); };
-  }, [id]);
+    const timer = setInterval(getOrderStatus, 10000);
+    return () => { active = false; clearInterval(timer); };
+  }, [id, token]);
   return { progress, error, connected };
 }

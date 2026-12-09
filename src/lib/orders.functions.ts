@@ -34,6 +34,16 @@ export const getPrivateReceipt = createServerFn({ method: 'POST' }).inputValidat
   return { ...(row.details as object), id: row.id, orderNumber: row.order_number, date: row.created_at };
 });
 
+// Tracking status is only returned to the device holding the private receipt token.
+export const getOrderProgress = createServerFn({ method: 'POST' }).inputValidator(input => z.object({ id: z.string().uuid(), token: z.string().uuid() }).parse(input)).handler(async ({ data }) => {
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const { data: order } = await supabaseAdmin.from('pizza_orders').select('id').eq('id', data.id).eq('receipt_token_hash', await hashToken(data.token)).maybeSingle();
+  if (!order) throw new Error('Tracking unavailable');
+  const { data: row, error } = await supabaseAdmin.from('order_progress').select('*').eq('id', data.id).maybeSingle();
+  if (error) throw new Error('Tracking unavailable');
+  return row;
+});
+
 export const getStaffOrders = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { data: allowed } = await context.supabase.rpc('is_staff');
   if (!allowed) throw new Error('Staff access has not been granted to this account.');

@@ -35,7 +35,7 @@ function OrderConfirmation({ orderId }) {
   const [receipt, setReceipt] = useState(null);
   const [receiptError, setReceiptError] = useState('');
   const fetchReceipt = useServerFn(getPrivateReceipt);
-  const { progress, error, connected } = useOrderProgress(orderId);
+  const { progress, error, connected } = useOrderProgress(orderId, saved?.receiptToken);
   useEffect(() => {
     if (!saved?.receiptToken) return;
     let active = true;

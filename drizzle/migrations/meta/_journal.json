@@ -50,6 +50,13 @@
       "when": 1795420675487,
       "tag": "0006_notify_public_menu_deletions",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796796729186,
+      "tag": "0007_lock_order_progress_and_menu_photos",
+      "breakpoints": true
     }
   ]
 }
