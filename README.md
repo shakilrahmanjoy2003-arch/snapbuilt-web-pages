@@ -24,4 +24,27 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+To test the Cloudflare Worker locally, build first and run Wrangler with the
+root `.dev.vars` file explicitly. Nitro generates Wrangler's config under
+`.output/server`, and Wrangler resolves `--env-file` relative to that config.
+
+```sh
+npm run build
+npm run dev:wrangler
+```
+
+### Supabase environment
+
+Local development requires `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
+Private menu-image links also require a server-only `SUPABASE_SERVICE_ROLE_KEY`
+or Supabase `SUPABASE_SECRET_KEY`. Put these values in your untracked local
+`.env` file for Vite, and in root `.dev.vars` for Wrangler; do not use a
+privileged key for any `VITE_` variable or expose it to browser code.
+
+For Cloudflare deployments, configure the URL and publishable key as runtime
+variables. Add the privileged key with
+`wrangler secret put SUPABASE_SERVICE_ROLE_KEY` (or use
+`wrangler secret put SUPABASE_SECRET_KEY` consistently).
+Obtain keys from your Supabase project's **Settings → API Keys** page.
 Updated production deployment configuration.
